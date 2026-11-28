@@ -10,6 +10,8 @@ param(
     [switch]$DevKit,
     [switch]$Docs,
     [switch]$Core,
+    [string]$CoreSdkDirectory,
+    [string]$HistoricalSdkTag,
     [switch]$Contract,
     [switch]$SDK,
     [switch]$Libraries,
@@ -614,6 +616,7 @@ function Invoke-Retirement([psobject]$Target) {
 
 function Show-Usage {
     Write-Host 'Verwendung:'
+    Write-Host '  Github.bat|Github.sh -Push -Core -CoreSdkDirectory DIRECTORY [-HistoricalSdkTag vVERSION]'
     Write-Host '  Github.bat|Github.sh -Push -Changed ["Commit-Beschreibung"]'
     Write-Host '  Github.bat|Github.sh -Pull -Project|-Docs|-Core|-Libraries|-Recovery|-Distribution|-Organization'
     Write-Host '  Github.bat|Github.sh -Push -Project|-Docs|-Core|-Libraries|-Recovery|-Distribution|-Organization ["Commit-Beschreibung"]'
@@ -677,6 +680,13 @@ try {
     }
     if ($actionCount -ne 1) { throw 'Genau eine Aktion (-Push, -Pull, -Query oder -Delete) ist erforderlich.' }
 
+    if ($CoreSdkDirectory -or $HistoricalSdkTag) {
+        if (!$Push -or !$Core -or $Changed -or !$CoreSdkDirectory -or $Preview) { throw 'Use -Push -Core -CoreSdkDirectory DIRECTORY for an SDK publication.' }
+        $selected = Get-SelectedTarget
+        . (Join-Path $PSScriptRoot 'GithubCoreRelease.ps1')
+        Publish-CoreSdkRelease $CoreSdkDirectory $HistoricalSdkTag
+        exit 0
+    }
     if ($Changed) {
         if (-not $Push -or $Query -or $Pull) { throw '-Changed ist nur mit -Push erlaubt.' }
         Invoke-ChangedPush
