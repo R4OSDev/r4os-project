@@ -21,7 +21,7 @@ Windows:
     Tools\Setup.bat
     Tools\Github.bat -pull -docs
     Tools\Github.bat -pull -sdk -contract -libraries
-    Repositories\SDK\Tools\Setup.bat -InstallRoot DevKit
+    Repositories\Core\SDK\Tools\Setup.bat -InstallRoot DevKit
 
 Unter Linux werden dieselben Project-Aktionen ueber `Tools/Setup.sh`,
 `Tools/Github.sh` und `Tools/Build.sh` gestartet:
@@ -29,7 +29,7 @@ Unter Linux werden dieselben Project-Aktionen ueber `Tools/Setup.sh`,
     ./Tools/Setup.sh
     ./Tools/Github.sh -pull -docs
     ./Tools/Github.sh -pull -sdk -contract -libraries
-    ./Repositories/SDK/Tools/Setup.sh -InstallRoot DevKit
+    ./Repositories/Core/SDK/Tools/Setup.sh -InstallRoot DevKit
 
 Das SDK installiert seine Werkzeuge aus Profiles/Tools.json im gewaehlten
 InstallRoot. Contract und Systemlibraries muessen Components.json entsprechen. Image-, Verify- und
@@ -54,20 +54,20 @@ Erwartete zentrale Pfade:
     DevKit/Toolchains/Rust/
     DevKit/Boot/Limine/
     DevKit/Emulation/QEMU/
-    Repositories/Contract/
-    Repositories/SDK/
+    Repositories/Core/Contract/
+    Repositories/Core/SDK/
     Repositories/Libraries/
-    Repositories/Kernel/
+    Repositories/Core/Kernel/
     Repositories/Distribution/
 
-Rust-Vorbereitung: Repositories/SDK/Tools/Rust.sh --root DevKit setup liest
+Rust-Vorbereitung: Repositories/Core/SDK/Tools/Rust.sh --root DevKit setup liest
 Profiles/Tools.json des SDK; --profile kernel richtet Kernelkomponenten ein.
 Rust.sh cargo --version setzt isolierte Compilerhomes nur pro Aufruf.
 Historische DevKit-JSON-Dateien sind keine aktiven Pins. DevKit ist ein
 frei waehlbarer lokaler Ablageort.
 Seit 0.83.27 startet der Kernel dieselbe PowerShell-Logik auf beiden Hosts:
 Cargo baut Rust und notwendige Assembly und linkt mit rust-lld ohne Zig.
-Kerneloptionen: Repositories/Kernel/BuildOptions.json.
+Kerneloptionen: Repositories/Core/Kernel/BuildOptions.json.
 Rustprofil und ELF-gebundene Compiler-/Benchmarkherkunft:
 Docs/Core/KernelRustBuild.txt. Andere Modulbauten bleiben unveraendert.
 
@@ -133,7 +133,7 @@ Ablauf eines Gesamtbuilds
    `Repositories/Libraries/Build.bat` bauen. Ohne Einheit waehlt dieser
    Zentralbau alle dort gefuehrten Libraries, auch bei `IMAGE_SCOPE=none`;
    einzelne Einheiten lassen sich dem Besitzerstarter als Argument geben.
-5. Kernel ueber `Repositories/Kernel/Build.bat` bauen. Die sechs Platform
+5. Kernel ueber `Repositories/Core/Kernel/Build.bat` bauen. Die sechs Platform
    APIs sind Teil dieses Kernelartefakts und keine getrennten Modulbuilds.
 6. Alle direkten Repositoryprojekte unter Apps, Services, Diagnostics,
    Drivers, Protocols und Subsystems dynamisch entdecken. ModuleCatalog
@@ -233,27 +233,24 @@ besitzt eigene Starter:
 
 `Settings.R4S` mappt SDK, Contract, optional Libraries, DevKit, Zig und den
 Artefaktordner. Relative Werte beginnen am Modulrepository; absolute Werte
-sind ebenfalls erlaubt. Der Buildstarter uebergibt die aktuellen lokalen
-Checkouts mit Zig `--fork` und schreibt das Ergebnis in den gemappten
-`ARTIFACTS_ROOT`, standardmaessig unter
-`Artifacts/Modules/<Projekt>/`.
-
-`build.zig.zon` enthaelt bei den Komponenten einen zuletzt
-geprueften URL-/Commitstand. Das ist kein Workspace-Lock. Der verbindliche
-`Build.bat`-Aufruf ueberschreibt diese Pakete mit den lokalen Mappings.
-Ein nacktes `zig build` ohne diese Forks kann deshalb einen anderen,
-gepinnten Stand verwenden oder an einem privaten Remote scheitern.
+sind ebenfalls erlaubt. Build.sh und Build.bat lesen SDK_ROOT. Das dort installierte SDK stellt
+den lokalen Zig-Buildgraphen bereit. Module speichern ihre Ergebnisse im
+konfigurierten ARTIFACTS_ROOT, standardmaessig Artifacts/Modules/<Projekt>/.
+Die Module enthalten keine Remote- oder Cache-Bindung zum SDK. Unabhaengige
+Paketquellen und die vom SDK kontrollierten Contract-/Libraries-Pins stehen
+in build.zig.zon. Externe Manifestprojekte verwenden SDK/Tools/Build-Project
+mit explizitem SDK-, Contract-, Libraries- und Werkzeugsatz.
 
 Zentrale repositoryeigene Tests:
 
-    Repositories\Contract\Build.bat test
+    Repositories\Core\Contract\Build.bat test
 
-    Repositories\SDK\Build.bat test
+    Repositories\Core\SDK\Build.bat test
     Repositories\Libraries\Build.bat test
     Repositories\Libraries\Build.bat R4STD test
-    Repositories\Kernel\Build.bat fmt
-    Repositories\Kernel\Build.bat check
-    Repositories\Kernel\Build.bat clippy
+    Repositories\Core\Kernel\Build.bat fmt
+    Repositories\Core\Kernel\Build.bat check
+    Repositories\Core\Kernel\Build.bat clippy
     Repositories\Distribution\Build.bat test
 
 SDK-Paketfingerprints aus einem exakten Git-Archiv oder veroeffentlichten
@@ -288,10 +285,10 @@ Der Windows-Starter reicht die gleichen Schalter an dieses Skript weiter.
     Docs/Inventory/DocsInventory.bat -Check
         schreibfreies Gate fuer Struktur, Eindeutigkeit und Dateibestand
 
-    Repositories/Kernel/zig-out/bin/r4os.elf
+    Repositories/Core/Kernel/zig-out/bin/r4os.elf
         gebauter Kernel
 
-    Repositories/SDK/zig-out/
+    Repositories/Core/SDK/zig-out/
         SDK-Hosttools
 
     Repositories/Libraries/<Library>/zig-out/
@@ -351,7 +348,7 @@ dadurch folgen Installation, Update und Entfernung automatisch dem
 Modulinventar. Schema 2 und 3 bleiben fuer die Updatemigration lesbar.
 
 Das zentrale API-Inventar liegt unter
-`Repositories/Contract/Generated/Inventory/API.json` und wird aus dem
+`Repositories/Core/Contract/Generated/Inventory/API.json` und wird aus dem
 Contract erzeugt.
 
 
@@ -448,7 +445,7 @@ Sie koennen nach Abgleich von Quellen, Manifesten und Artefakthashes weiter
 verwendet werden. Fuer Rust-Module muss auch das passende Werkzeugpaket unter
 dem in `Settings.R4S` gewaehlten `RUST_TOOLS_ROOT` vorliegen. Der normale
 SDK-Build stellt dessen Export nicht automatisch wieder her:
-`Repositories/SDK/Tools/Export-RustTools.ps1` erzeugt ihn aus aktuellen
+`Repositories/Core/SDK/Tools/Export-RustTools.ps1` erzeugt ihn aus aktuellen
 Hosttools, Runtimeobjekten und dem passenden SDK-/Contractsatz.
 Der Imagebau benoetigt ausserdem die gepinnten Fremdquellarchive fuer seine
 Rechtsdokumentation; diese koennen ebenfalls im bereinigten Artefaktbaum liegen.

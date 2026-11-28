@@ -165,10 +165,8 @@ function Get-GitDescription([string]$Root, [string]$Name) {
 
 function Show-WorkspaceState {
     Write-Section 'Verwendete Workspace-Staende'
-    Get-GitDescription $contractRoot 'Contract'
-    Get-GitDescription $sdkRoot 'SDK'
+    Get-GitDescription (Split-Path -Parent $sdkRoot) 'Core'
     Get-GitDescription $librariesRoot 'Libraries'
-    Get-GitDescription $kernelRoot 'Kernel'
     Get-GitDescription $distributionRoot 'Distribution'
 }
 
@@ -181,7 +179,9 @@ function Update-DocsInventory {
 
 function Get-RepositoryManifests([string]$GitRoot, [string]$ScopeRoot = $GitRoot) {
     if (-not (Test-Path -LiteralPath (Join-Path $GitRoot '.git'))) {
-        throw ('Git-Checkout fuer Manifestermittlung fehlt: ' + $GitRoot)
+        # Core components are tracked subdirectories of one repository.
+        & git -C $GitRoot ls-files --error-unmatch -- build.zig.zon *> $null
+        if ($LASTEXITCODE -ne 0) { throw ('Git-Checkout fuer Manifestermittlung fehlt: ' + $GitRoot) }
     }
     $relativePaths = @(& git -C $GitRoot ls-files --cached --others --exclude-standard -- '*.R4MF')
     if ($LASTEXITCODE -ne 0) { throw ('Manifestliste nicht lesbar: ' + $GitRoot) }
