@@ -6,7 +6,7 @@ jeweilige Wahrheit besitzt.
 
 Der Workspace steht unter Windows standardmaessig unter `D:\R4OS` und kann
 unter Linux an einem frei gewaehlten Pfad liegen. Das Root-Repository
-koordiniert die Arbeit. Contract, SDK, Kernel, Libraries, Recovery, Distribution, das
+koordiniert die Arbeit. Core, Libraries, Recovery, Distribution, das
 GitHub-Organisationsprofil und jedes einzelne Modul besitzen eigene
 Git-Repositories.
 
@@ -38,14 +38,14 @@ Repositories/
 
 Zentrale Repositories:
 
-    Contract/       kanonische Plattform-API und -ABI
+    Core/Contract/  kanonische Plattform-API und -ABI
       ABI/          Layout- und Aufrufvertraege
       API/          zentrale API-Gruppen
       Generated/    erzeugte Bindings, Kernelteile, Doku und API-Inventar
       Module/       Modul- und Manifestvertraege
       Tools/        ApiContractGen
 
-    SDK/            hostneutrales SDK und Modul-Baugrundlage
+    Core/SDK/       hostneutrales SDK und Modul-Baugrundlage
       Profiles/       Build.json, Tools.json, Components.json: alleinige Politik
       BuildProfiles/  erzeugte technische C-Projektionen
       Hosts/          Hostanpassungen fuer Windows, Linux und R4OS
@@ -61,7 +61,7 @@ Zentrale Repositories:
       R4IMG/          Bilddecoder
       R4FONT/         Fontdecoder und Font-API
 
-    Kernel/         Rust-/Assembly-Kernel, Limine und Laufzeitdiagnosen
+    Core/Kernel/    Rust-/Assembly-Kernel, Limine und Laufzeitdiagnosen
     Recovery/       eigenstaendiges Recovery-Monorepo (Roadmap 0.76.X)
     Distribution/   Imageprofile, Overlays, Hosttools, QEMU und Systemtests
     Organization/   oeffentliches GitHub-Organisationsprofil (Remote: .github)

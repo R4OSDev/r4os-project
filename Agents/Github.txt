@@ -157,10 +157,8 @@ ZIEL ist eines von:
     -project
     -devkit
     -docs
-    -contract
-    -sdk
+    -core
     -libraries
-    -kernel
     -recovery
     -distribution
     -organization
@@ -245,25 +243,16 @@ Docs
     GitHub: R4OSDev/r4os-docs
     Inhalt: projektübergreifende Dokumentation und Inventare.
 
-Contract
-    Ziel: -contract
-    Lokal: Repositories/Contract/
-    GitHub: R4OSDev/r4os-contract
-
-SDK
-    Ziel: -sdk
-    Lokal: Repositories/SDK/
-    GitHub: R4OSDev/r4os-sdk
+Core
+    Ziel: -core
+    Lokal: Repositories/Core/
+    GitHub: R4OSDev/r4os-core
+    Inhalt: Kernel/, Contract/ und SDK/ mit gemeinsamer Quellhistorie.
 
 Libraries
     Ziel: -libraries
     Lokal: Repositories/Libraries/
     GitHub: R4OSDev/r4os-libraries
-
-Kernel
-    Ziel: -kernel
-    Lokal: Repositories/Kernel/
-    GitHub: R4OSDev/r4os-kernel
 
 Recovery
     Ziel: -recovery
@@ -334,7 +323,7 @@ Remoteprüfung und Pushlogik werden dadurch nicht dupliziert.
 Die Erkennung besitzt keinen separaten Repository-Index. Sie verwendet diese
 feste Workspace-Struktur:
 
-1. Contract, SDK, Libraries und Kernel.
+1. Core und Libraries.
 2. Direkte Projektverzeichnisse unter Apps, Services, Diagnostics, Drivers,
    Protocols und Subsystems, innerhalb jeder Rolle alphabetisch.
 3. Recovery, Distribution, Docs, Organisationsprofil und zuletzt Project.

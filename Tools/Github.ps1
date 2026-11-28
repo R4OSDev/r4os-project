@@ -9,6 +9,7 @@ param(
     [switch]$Project,
     [switch]$DevKit,
     [switch]$Docs,
+    [switch]$Core,
     [switch]$Contract,
     [switch]$SDK,
     [switch]$Libraries,
@@ -103,6 +104,10 @@ function New-CentralTarget([string]$Key) {
             $label = 'Docs'; $root = Join-Path $projectRoot 'Docs'; $name = 'r4os-docs'
             $description = 'R4OS project documentation and inventories.'; $allowInit = $true; $defaultCommit = 'Dokumentationsstand sichern'
         }
+        'core' {
+            $label = 'Core'; $root = Join-Path $projectRoot 'Repositories/Core'; $name = 'r4os-core'
+            $description = 'R4OS kernel, platform contract and standalone SDK.'; $allowInit = $true; $defaultCommit = 'Core-Stand sichern'
+        }
         'contract' {
             $label = 'Contract'; $root = Join-Path $projectRoot 'Repositories/Contract'; $name = 'r4os-contract'
             $description = 'Canonical API and ABI contract for R4OS.'; $allowInit = $true; $defaultCommit = 'Contract-Stand sichern'
@@ -190,6 +195,7 @@ function Get-SelectedTarget {
         [pscustomobject]@{ Selected = [bool]$Project; Key = 'project' },
         [pscustomobject]@{ Selected = [bool]$DevKit; Key = 'devkit' },
         [pscustomobject]@{ Selected = [bool]$Docs; Key = 'docs' },
+        [pscustomobject]@{ Selected = [bool]$Core; Key = 'core' },
         [pscustomobject]@{ Selected = [bool]$Contract; Key = 'contract' },
         [pscustomobject]@{ Selected = [bool]$SDK; Key = 'sdk' },
         [pscustomobject]@{ Selected = [bool]$Libraries; Key = 'libraries' },
@@ -222,7 +228,7 @@ function Get-SelectedTarget {
 
 function Get-WorkspaceTargets {
     $targets = [Collections.Generic.List[object]]::new()
-    foreach ($key in @('contract', 'sdk', 'libraries', 'kernel')) {
+    foreach ($key in @('core', 'libraries')) {
         $targets.Add((New-CentralTarget $key))
     }
     foreach ($role in @(
@@ -433,8 +439,10 @@ function Invoke-Push([psobject]$Target) {
         GIT_CONFIG_KEY_0 = 'http.extraHeader'
         GIT_CONFIG_VALUE_0 = 'Authorization: Basic ' + $basicValue
     }
+    $pushArguments = @('-c', 'credential.helper=', 'push', '-u')
+    if ($Target.Key -ceq 'core') { $pushArguments += '--follow-tags' }
     $pushResult = Invoke-WithEnvironment $environment {
-        Invoke-GitCommand $Target.Root @('-c', 'credential.helper=', 'push', '-u', 'origin', 'main')
+        Invoke-GitCommand $Target.Root ($pushArguments + @('origin', 'main'))
     }
     Assert-GitSuccess $pushResult ($Target.Label + ' konnte nicht nach GitHub gepusht werden.')
     Write-CommandOutput $pushResult.Output
@@ -607,8 +615,8 @@ function Invoke-Retirement([psobject]$Target) {
 function Show-Usage {
     Write-Host 'Verwendung:'
     Write-Host '  Github.bat|Github.sh -Push -Changed ["Commit-Beschreibung"]'
-    Write-Host '  Github.bat|Github.sh -Pull -Project|-Docs|-Contract|-SDK|-Libraries|-Kernel|-Recovery|-Distribution|-Organization'
-    Write-Host '  Github.bat|Github.sh -Push -Project|-Docs|-Contract|-SDK|-Libraries|-Kernel|-Recovery|-Distribution|-Organization ["Commit-Beschreibung"]'
+    Write-Host '  Github.bat|Github.sh -Pull -Project|-Docs|-Core|-Libraries|-Recovery|-Distribution|-Organization'
+    Write-Host '  Github.bat|Github.sh -Push -Project|-Docs|-Core|-Libraries|-Recovery|-Distribution|-Organization ["Commit-Beschreibung"]'
     Write-Host '  Github.bat|Github.sh -Pull -App|-Service|-Diagnostic|-Driver|-Protocol|-Subsystem NAME'
     Write-Host '  Github.bat|Github.sh -Push -App|-Service|-Diagnostic|-Driver|-Protocol|-Subsystem NAME ["Commit-Beschreibung"]'
     Write-Host '  Github.bat|Github.sh -Delete -App|-Diagnostic NAME [-Preview] (nur gepruefte Ablosungen im Katalog)'
@@ -633,12 +641,13 @@ function Set-InteractiveSelection {
         if ($modeChoice -ne '2') { throw 'Ungueltige Auswahl.' }
     }
 
-    Write-Host 'Repository: Project, Docs, Contract, SDK, Libraries, Kernel, Recovery, Distribution, Organization, App, Service, Diagnostic, Driver, Protocol oder Subsystem. DevKit ist nur lokal.'
+    Write-Host 'Repository: Project, Docs, Core, Libraries, Recovery, Distribution, Organization, App, Service, Diagnostic, Driver, Protocol oder Subsystem. DevKit ist nur lokal.'
     $targetChoice = (Read-Host 'Ziel').Trim().ToLowerInvariant()
     switch ($targetChoice) {
         'project' { $script:Project = $true }
         'devkit' { $script:DevKit = $true }
         'docs' { $script:Docs = $true }
+        'core' { $script:Core = $true }
         'contract' { $script:Contract = $true }
         'sdk' { $script:SDK = $true }
         'libraries' { $script:Libraries = $true }
@@ -692,6 +701,9 @@ try {
     }
 
     $target = Get-SelectedTarget
+    if (($Push -or $Pull) -and $target.Key -in @('contract','sdk','kernel')) {
+        throw 'Kernel, Contract und SDK werden gemeinsam mit -Core synchronisiert.'
+    }
     if ($Query) {
         Write-Output (@($target.Key, $target.Label, $target.Root, $target.Name, $target.Remote, $(if ($target.AllowInit) { '1' } else { '0' })) -join '|')
         exit 0
