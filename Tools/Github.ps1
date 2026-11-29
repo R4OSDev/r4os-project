@@ -112,11 +112,11 @@ function New-CentralTarget([string]$Key) {
         }
         'contract' {
             $label = 'Contract'; $root = Join-Path $projectRoot 'Repositories/Contract'; $name = 'r4os-contract'
-            $description = 'Canonical API and ABI contract for R4OS.'; $allowInit = $true; $defaultCommit = 'Contract-Stand sichern'
+            $description = 'Canonical API and ABI contract for R4OS.'; $allowInit = $false; $defaultCommit = ''
         }
         'sdk' {
             $label = 'SDK'; $root = Join-Path $projectRoot 'Repositories/SDK'; $name = 'r4os-sdk'
-            $description = 'Host-neutral SDK and platform bindings for R4OS.'; $allowInit = $true; $defaultCommit = 'SDK-Stand sichern'
+            $description = 'Host-neutral SDK and platform bindings for R4OS.'; $allowInit = $false; $defaultCommit = ''
         }
         'libraries' {
             $label = 'Libraries'; $root = Join-Path $projectRoot 'Repositories/Libraries'; $name = 'r4os-libraries'
@@ -124,7 +124,7 @@ function New-CentralTarget([string]$Key) {
         }
         'kernel' {
             $label = 'Kernel'; $root = Join-Path $projectRoot 'Repositories/Kernel'; $name = 'r4os-kernel'
-            $description = 'R4OS kernel, boot integration and kernel-owned tests.'; $allowInit = $true; $defaultCommit = 'Kernel-Stand sichern'
+            $description = 'R4OS kernel, boot integration and kernel-owned tests.'; $allowInit = $false; $defaultCommit = ''
         }
         'recovery' {
             $label = 'Recovery'; $root = Join-Path $projectRoot 'Repositories/Recovery'; $name = 'r4os-recovery'
@@ -546,6 +546,11 @@ function Invoke-DevKitRemoteRetirement([psobject]$Target) {
 
 function Invoke-Retirement([psobject]$Target) {
     if ($Target.Key -ceq 'devkit') { Invoke-DevKitRemoteRetirement $Target; return }
+    if ($Target.Key -cin @('kernel','contract','sdk')) {
+        . (Join-Path $PSScriptRoot 'GithubCoreRetirement.ps1')
+        Invoke-CoreRetirement $Target
+        return
+    }
     if ($Target.Flag -notin @('-app', '-diagnostic')) { throw '-Delete ist auf ein einzelnes App-/Diagnoserepository begrenzt.' }
     $catalogPath = Join-Path $PSScriptRoot 'RetiredRepositories.json'
     $catalog = Get-Content -Raw -LiteralPath $catalogPath | ConvertFrom-Json
@@ -623,6 +628,7 @@ function Show-Usage {
     Write-Host '  Github.bat|Github.sh -Pull -App|-Service|-Diagnostic|-Driver|-Protocol|-Subsystem NAME'
     Write-Host '  Github.bat|Github.sh -Push -App|-Service|-Diagnostic|-Driver|-Protocol|-Subsystem NAME ["Commit-Beschreibung"]'
     Write-Host '  Github.bat|Github.sh -Delete -App|-Diagnostic NAME [-Preview] (nur gepruefte Ablosungen im Katalog)'
+    Write-Host '  Github.bat|Github.sh -Delete -Kernel|-Contract|-SDK [-Preview] (archivierte Core-Vorgaenger)'
     Write-Host '  Github.bat|Github.sh -Delete -DevKit [-Preview] (nur Remote; gesamter lokaler Bestand bleibt)'
 }
 

@@ -31,7 +31,7 @@ Kernelgrenze und Hardware
   ohne Modulaufrufe sind ausgenommen. Kritische Worker besitzen ihren
   FPU-Puffer bereits in der Bootreserve. Ein Debug-Kernel ist kein Ersatzprofil
   fuer den produktiven Build.
-- `Repositories/Kernel/Rust/font/` ist Kernelcode. Die Fontquellen und
+- `Repositories/Core/Kernel/Rust/font/` ist Kernelcode. Die Fontquellen und
   Hostgeneratoren unter `Repositories/Distribution/Assets/SystemFonts/`
   importieren keinen Kernelcode; die Glyphquellen bleiben bewusst getrennt.
 - Limine-Requestsektionen behalten die alphabetisch benannten Sektionen
@@ -40,7 +40,7 @@ Kernelgrenze und Hardware
   wirklichen Limine-Handoff pruefen. Antworten benoetigen volatile Reads.
 - COM1-Debug haengt an `config.enable_com1_debug` und ist standardmaessig an,
   weil die Headless-Abnahme den seriellen Pfad benoetigt.
-  `Repositories/Kernel/Build.bat -Dcom1-debug=false` muss weiterhin bauen;
+  `Repositories/Core/Kernel/Build.bat -Dcom1-debug=false` muss weiterhin bauen;
   `Rust/boot/log.rs` bindet die Ausgabe ueber das vorhandene Logrouting.
 
 Die Baum- und Besitzdetails stehen in `Agents/KernelStruktur.txt`.
@@ -198,7 +198,7 @@ Systempfade und Laufzeitverhalten
 
 - Die R4OS-Releaseversion steht in
   `Repositories/Distribution/Injection/R4OS/CONFIG/VERSION.R4S`. Die
-  eigenstaendige Kernelversion steht in `Repositories/Kernel/VERSION.R4S`,
+  eigenstaendige Kernelversion steht in `Repositories/Core/Kernel/VERSION.R4S`,
   wird in `r4os.elf` eingebettet und ueber R4DEV bereitgestellt. Oberflaechen
   wie TERMINAL, R4DESK und SYSINFO muessen beide Werte getrennt bezeichnen.
 - Ab `C:\R4OS\Media\` gilt Mixed Case; der uebrige Systembaum bleibt

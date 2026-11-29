@@ -7,6 +7,7 @@ behalten ihre jeweiligen Besitzer und Builds.
 
     DevKit\        Lokale Werkzeuginstallationen ohne eigenes Online-Repo
     Repositories\  Eigenstaendige R4OS-Quell-Repositories
+      Core\         Kernel, Plattformvertrag und eigenstaendiges SDK
       Apps\         Anwendungen
       Services\     Dienste
       Diagnostics\  Diagnoseprogramme
@@ -31,9 +32,9 @@ Repository-Verwaltung benoetigt.
 GitHub-Zugriffe erfolgen unter Windows ueber `Tools\Github.bat` und unter Linux
 ueber `./Tools/Github.sh`. Oeffentliche Pulls laufen auf beiden Hosts anonym.
 Docs werden mit `-Pull -Docs`, SDK und Komponenten mit
-`-Pull -SDK -Contract -Libraries` bezogen. Die Werkzeuge installiert unter
-Windows `Repositories\SDK\Tools\Setup.bat -InstallRoot DevKit`, unter Linux
-`./Repositories/SDK/Tools/Setup.sh -InstallRoot DevKit`.
+`-Pull -Core` und `-Pull -Libraries` bezogen. Die Werkzeuge installiert unter
+Windows `Repositories\Core\SDK\Tools\Setup.bat -InstallRoot DevKit`, unter Linux
+`./Repositories/Core/SDK/Tools/Setup.sh -InstallRoot DevKit`.
 Allein das SDK definiert Build-/Werkzeugprofile sowie Contract und
 Systemlibraries in `Profiles/Build.json`, `Profiles/Tools.json` und
 `Profiles/Components.json`. Die Komponenten muessen dieser Auswahl

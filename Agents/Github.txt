@@ -13,8 +13,8 @@ nur den Einstieg für Push und Pull.
 Grundregeln
 -----------
 
-- Für Project, Docs, Organisationsprofil, Contract, SDK, Libraries,
-  Kernel, Recovery, Distribution und Module ausschließlich `Tools\Github.bat` unter
+- Für Project, Docs, Organisationsprofil, Core, Libraries,
+  Recovery, Distribution und Module ausschließlich `Tools\Github.bat` unter
   Windows oder `./Tools/Github.sh` unter Linux verwenden. Beide starten die
   gemeinsame PowerShell-7-Logik in `Tools/Github.ps1`.
 - Pulls aus allen vom globalen Script verwalteten öffentlichen Repositories
@@ -62,7 +62,7 @@ Remote-Protokoll: HTTPS
 Remote-Name: origin
 Branch: main
 
-Project, Docs, Organisationsprofil, Contract, SDK, Libraries, Kernel,
+Project, Docs, Organisationsprofil, Core, Libraries,
 Recovery, Distribution sowie Apps, Services, Diagnostics, Drivers, Protocols und
 Subsystems werden
 bei einem fehlenden Remote-Repository oeffentlich angelegt.
@@ -166,7 +166,7 @@ ZIEL ist eines von:
 Beispiele fuer beide Hosts:
 
     Tools\Github.bat -push -changed "Arbeitsstand abschliessen"
-    Tools\Github.bat -pull -contract
+    Tools\Github.bat -pull -core
     ./Tools/Github.sh -push -project "Agent-Anleitung aktualisieren"
     ./Tools/Github.sh -push -docs "Dokumentation aktualisieren"
     ./Tools/Github.sh -push -organization "Organisationsprofil aktualisieren"
@@ -247,6 +247,9 @@ Core
     Ziel: -core
     Lokal: Repositories/Core/
     GitHub: R4OSDev/r4os-core
+    Historische SDK-Pakete tragen in Core das Release-Tag history/sdk/tags/v<VERSION>.
+    Die früheren Kernel-, Contract- und SDK-Ziele sind im Starter stillgelegt.
+    Der Nachweis je Repository liegt unter ExFiles/RetiredRepositories/core-0.95/.
     Inhalt: Kernel/, Contract/ und SDK/ mit gemeinsamer Quellhistorie.
 
 Libraries
@@ -469,12 +472,12 @@ Checkout im frei gewaehlten Workspace-Root existiert:
 2. Unter Windows `Tools\Setup.bat`, unter Linux `./Tools/Setup.sh` ausfuehren.
 3. DevKit bleibt ein lokaler Installationsbereich. Kein `-pull -devkit`: das
    uebergeordnete GitHub-Repository wird nicht mehr bereitgestellt.
-4. Docs, Contract, SDK, Libraries, Kernel, Recovery, Distribution und bei Bedarf das
+4. Docs, Core, Libraries, Recovery, Distribution und bei Bedarf das
    Organisationsprofil mit ihren jeweiligen Pull-Zielen beziehen.
 5. Benötigte Apps, Services, Diagnostics, Drivers, Protocols und Subsystems einzeln mit
    Rollenflag und Komponentenname beziehen.
-6. Nach dem SDK-Checkout die vom SDK bestimmten Werkzeuge installieren:
-   `pwsh -NoProfile -File Repositories/SDK/Tools/Setup.ps1 -InstallRoot DevKit`.
+6. Nach dem Core-Checkout die vom SDK bestimmten Werkzeuge installieren:
+   `pwsh -NoProfile -File Repositories/Core/SDK/Tools/Setup.ps1 -InstallRoot DevKit`.
    Das Root-Setup aus Schritt 2 legt nur Workspaceverzeichnisse und die
    Credentialvorlage an. Es installiert keine Compiler. Die drei SDK-Dateien
    Profiles/Build.json, Tools.json und Components.json bestimmen Profile,

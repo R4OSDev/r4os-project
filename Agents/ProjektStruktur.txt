@@ -159,8 +159,6 @@ DevKit/
     Toolchains/Rust/    festgelegte Rust-Toolchain mit eigenen Cargo-/rustup-Homes
     Boot/Limine/        installierter Bootloader und Hosttool
     Emulation/QEMU/     installierter Emulator
-    SDK/Core/           installierte SDK-Arbeitskopie
-    SDK/Contract/       installierte Contract-Arbeitskopie
     HostTools/bin/      installierte R4OS-Hosttools
     HostTools/Source/   installierte Quellkopien fuer Hosttools
 
@@ -223,7 +221,7 @@ Genaue Modusgrenzen: Agents/Build.txt. Wichtige Orte sind:
     Distribution/PrivateInjection/     lokales optionales Imageoverlay
 
 Der Kernel schreibt sein Artefakt weiterhin repositorylokal nach
-`Repositories/Kernel/zig-out/bin/r4os.elf`. SDK-Hosttools und
+`Repositories/Core/Kernel/zig-out/bin/r4os.elf`. SDK-Hosttools und
 Runtime-Libraries besitzen ebenfalls repositorylokale `zig-out`-Ausgaben.
 Diese `zig-out`-Verzeichnisse sind erzeugt und nicht versioniert. Die sechs
 Platform APIs erscheinen weder hier als getrennte Artefakte noch unter
@@ -249,7 +247,7 @@ selbst, Changelogs und die Grunddateien des Docs-Repositories werden nicht in
 Technisch erzeugte Inventare liegen beim Besitzer beziehungsweise bei den
 Artefakten:
 
-    Repositories/Contract/Generated/Inventory/API.json
+    Repositories/Core/Contract/Generated/Inventory/API.json
     Artifacts/Distribution/Generated/MODULES.JSON
 
 Das erste wird aus dem Contract erzeugt. Das zweite beschreibt genau den

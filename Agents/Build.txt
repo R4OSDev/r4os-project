@@ -20,7 +20,8 @@ Windows:
 
     Tools\Setup.bat
     Tools\Github.bat -pull -docs
-    Tools\Github.bat -pull -sdk -contract -libraries
+    Tools\Github.bat -pull -core
+    Tools\Github.bat -pull -libraries
     Repositories\Core\SDK\Tools\Setup.bat -InstallRoot DevKit
 
 Unter Linux werden dieselben Project-Aktionen ueber `Tools/Setup.sh`,
@@ -28,7 +29,8 @@ Unter Linux werden dieselben Project-Aktionen ueber `Tools/Setup.sh`,
 
     ./Tools/Setup.sh
     ./Tools/Github.sh -pull -docs
-    ./Tools/Github.sh -pull -sdk -contract -libraries
+    ./Tools/Github.sh -pull -core
+    ./Tools/Github.sh -pull -libraries
     ./Repositories/Core/SDK/Tools/Setup.sh -InstallRoot DevKit
 
 Das SDK installiert seine Werkzeuge aus Profiles/Tools.json im gewaehlten

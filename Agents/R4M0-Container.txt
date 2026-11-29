@@ -6,8 +6,8 @@ R4OS-Moduls.
 
 Vertragswahrheiten:
 
-    Repositories/Contract/ABI/R4M0.txt
-    Repositories/Contract/Module/R4MFv2.txt
+    Repositories/Core/Contract/ABI/R4M0.txt
+    Repositories/Core/Contract/Module/R4MFv2.txt
 
 Bei einem Widerspruch gelten diese beiden Dateien.
 
@@ -244,7 +244,7 @@ Kanonische Feldreihenfolge:
     RESOURCE
 
 Welche Felder fuer welche Modulart erlaubt oder verpflichtend sind, steht
-vollstaendig in Repositories/Contract/Module/R4MFv2.txt.
+vollstaendig in Repositories/Core/Contract/Module/R4MFv2.txt.
 
 
 Wichtige Manifestregeln
@@ -361,7 +361,7 @@ module.R4MF, Build.bat und Settings.R4S. Der Buildstarter schreibt das
 Artefakt standardmaessig nach
 Artifacts/Modules/<Projekt>/<NAME>.<KIND>.
 
-Vorlagen liegen unter Repositories/SDK/Templates/. Ein neues Projekt erhaelt
+Vorlagen liegen unter Repositories/Core/SDK/Templates/. Ein neues Projekt erhaelt
 ein eigenes Repository, ein Manifest, beide Buildstarter, Settings und die
 ueblichen Repository-Grunddateien.
 
@@ -403,8 +403,8 @@ Moduldatei.
 Weiterfuehrend
 --------------
 
-    Repositories/Contract/ABI/R4M0.txt
-    Repositories/Contract/Module/R4MFv2.txt
+    Repositories/Core/Contract/ABI/R4M0.txt
+    Repositories/Core/Contract/Module/R4MFv2.txt
     Docs/SDK/ModuleManifestV2.md
     Docs/API/AppEntry.md
     Docs/Applications/Anwendungsstruktur.md

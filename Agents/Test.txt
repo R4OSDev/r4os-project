@@ -32,16 +32,16 @@ Repositoryeigene Tests
 
 Die wichtigsten Aufrufe unter Windows:
 
-    Repositories\Contract\Build.bat test
+    Repositories\Core\Contract\Build.bat test
 
-    Repositories\SDK\Build.bat test
+    Repositories\Core\SDK\Build.bat test
     Repositories\Libraries\Build.bat test
     Repositories\Libraries\Build.bat R4STD test
     Repositories\Libraries\Build.bat R4IMG test
     Repositories\Libraries\Build.bat R4FONT test
-    Repositories\Kernel\Build.bat fmt
-    Repositories\Kernel\Build.bat check
-    Repositories\Kernel\Build.bat clippy
+    Repositories\Core\Kernel\Build.bat fmt
+    Repositories\Core\Kernel\Build.bat check
+    Repositories\Core\Kernel\Build.bat clippy
     Repositories\Distribution\Build.bat test
 
 Bei einer einzelnen App, einem Dienst, Diagnoseprogramm, Treiber, Protokoll
@@ -319,7 +319,7 @@ Subsystemkatalog und Resolver
 
 Das permanente SDK-Gate prueft die Schema-2/3-Migration auf Schema 4, fehlende
 Hosts, manipulierte und abgeschnittene Inventare sowie stabile Kandidaten. Die
-Dateifixtures unter `Repositories/SDK/Tests/Fixture/SubsystemResolver/`
+Dateifixtures unter `Repositories/Core/SDK/Tests/Fixture/SubsystemResolver/`
 decken BASIC-aehnlichen Text, DOS-MZ, ROM-Signatur und eine nur als EXE
 getarnte Textdatei ab. Ein Resolverergebnis ist erst nach der spaeteren
 Hostvalidierung ausfuehrbar; Tests duerfen einen Probe-Treffer nicht als
@@ -342,7 +342,7 @@ Abnahme des Fixtures.
 Subsystem-Fensterhost und Gastlaufzeit
 --------------------------------------
 
-Die Inline-Tests in `Repositories/SDK/r4os/subsystem_host.zig` pruefen
+Die Inline-Tests in `Repositories/Core/SDK/r4os/subsystem_host.zig` pruefen
 Viewport und Letterboxing, ganzzahlige und fraktionale
 Naechste-Nachbar-Skalierung, 128x128-Tiling, Indexed8 und XRGB32,
 Palettenwechsel, Voll-/Damage-Frames, Damage-Verdichtung, ausbleibende Frames
@@ -351,7 +351,7 @@ Fokus, Tastatur, Text und Maus. Ein gastdefiniertes Profil prueft ausserdem
 genau ein Text-Ereignis je druckbarer Taste, Mausfilterung vor der
 Koordinatenabbildung und sichtbare Filtergruende.
 
-Die Inline-Tests in `Repositories/SDK/r4os/subsystem_runtime.zig` pruefen
+Die Inline-Tests in `Repositories/Core/SDK/r4os/subsystem_runtime.zig` pruefen
 monotone und pausenbereinigte Gastzeit, driftarmes Pacing, die caller-eigene
 PCM-Ringqueue, begrenzte Gast-Scheiben, Pause/Fortsetzen/Reset/Close,
 Gastabschluss und kontrollierte Fehler, Stille bei Unterlauf, Mute, fehlendes
@@ -440,8 +440,8 @@ Der handgepflegte vorhandene Testbestand steht in
 `Docs/Inventory/Tests.json`. Tests liegen beim
 jeweiligen Besitzer, zum Beispiel:
 
-    Repositories/SDK/Tests/
-    Repositories/Kernel/Rust/             fuer Kernel-Laufzeitpruefungen
+    Repositories/Core/SDK/Tests/
+    Repositories/Core/Kernel/Rust/             fuer Kernel-Laufzeitpruefungen
     Repositories/Distribution/Tests/
     Repositories/Libraries/<Library>/Tests/
     Repositories/<Rolle>/<Projekt>/Tests/

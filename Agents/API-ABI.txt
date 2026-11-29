@@ -15,7 +15,7 @@ Besitz und Wahrheiten
 
 Die zentrale Plattform-API und -ABI gehoert dem Contract-Repository:
 
-    Repositories/Contract/API/ApiContract.json
+    Repositories/Core/Contract/API/ApiContract.json
 
 Seit 0.90.88 ist Schema 12 unmittelbar der aktuelle Generation2-Vertrag
 aller 533 Gruppenslots (526 Funktionen, sieben Reserven) sowie Query2/Start2.
@@ -31,7 +31,7 @@ Docs/Changelogs/V0.90.X.txt und Docs/API/ProviderHandoff.txt.
 
 Die erzeugten Zig-, C- und Rust-Bindings, Kernelseite, Contractlayouts,
 Conformance-Fixtures, API-Dokumente und das API-Inventar liegen unter
-`Repositories/Contract/Generated/`. Erzeugte Dateien und erzeugte Bereiche in
+`Repositories/Core/Contract/Generated/`. Erzeugte Dateien und erzeugte Bereiche in
 `Docs/API/` werden nicht von Hand editiert.
 
 Historische Drahtdefinitionen und gemeinsame Records: In
@@ -53,7 +53,7 @@ Float-/SIMD-Grenze und Standalone-Pins: Docs/API/RustContractBindings.txt.
 
 Das maschinenlesbare Funktionsinventar ist:
 
-    Repositories/Contract/Generated/Inventory/API.json
+    Repositories/Core/Contract/Generated/Inventory/API.json
 
 R4STD, R4IMG und R4FONT sind keine Gruppen des zentralen Contracts. Jede
 dieser Runtime-R4Ls besitzt Implementierung, Contract, Baseline, Bindings,

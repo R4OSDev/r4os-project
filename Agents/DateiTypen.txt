@@ -45,8 +45,8 @@ verwendet R4PACK.
 Details:
 
     Agents/R4M0-Container.txt
-    Repositories/Contract/ABI/R4M0.txt
-    Repositories/Contract/Module/R4MFv2.txt
+    Repositories/Core/Contract/ABI/R4M0.txt
+    Repositories/Core/Contract/Module/R4MFv2.txt
 
 
 Konfiguration und Text
@@ -85,8 +85,8 @@ Konfiguration und Text
 
     .JSON   Maschinenlesbare Vertraege und Inventare. Beispiele:
 
-                Repositories/Contract/API/ApiContract.json
-                Repositories/Contract/Generated/Inventory/API.json
+                Repositories/Core/Contract/API/ApiContract.json
+                Repositories/Core/Contract/Generated/Inventory/API.json
                 Docs/Inventory/AllModules.json
                 Docs/Inventory/Docs.json
                 Docs/Inventory/Tests.json

@@ -1,7 +1,7 @@
 ﻿R4OS Kernel-Struktur - Agent-Referenz
 =====================================
 
-Alle folgenden Pfade beginnen unter Repositories/Kernel/. Der produktive
+Alle folgenden Pfade beginnen unter Repositories/Core/Kernel/. Der produktive
 Kernel besteht seit 0.83.27 aus Rust und notwendiger x86_64-Assembly.
 Apps, Libraries, Treiber, Protokolle und der separate Recovery-Kernel
 behalten ihre bisherigen Sprachen und oeffentlichen Vertraege.

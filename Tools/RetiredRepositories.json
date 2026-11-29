@@ -190,6 +190,39 @@
       "verified": true,
       "reason": "User decision 2026-11-03: delete only the DevKit GitHub repository, retain the complete local directory and all independent nested repositories; never synchronize or recreate the parent remote.",
       "evidence": "Agents/Github.txt; Docs/SDK/README.txt; ExFiles/RetiredRepositories/r4os-devkit-*/receipt.json"
+    },
+    {
+      "name": "r4os-kernel",
+      "source_commit": "2caeb5f97051fb1e96720f19b73af0fb3715cbc9",
+      "replacement": "r4os-core",
+      "replacement_commit": "ad7077735a9398d96e7556a88ceb621e1a4a0179",
+      "replacement_group": "Kernel",
+      "roadmap": "0.95.70",
+      "verified": true,
+      "reason": "Git history and releases preserved in Core. The regular server Full build used the new sources.",
+      "evidence": "ExFiles/RetiredRepositories/core-0.95/r4os-kernel-retirement.json"
+    },
+    {
+      "name": "r4os-contract",
+      "source_commit": "4765256241aad23e4a75bbaa9656c787e17c43e0",
+      "replacement": "r4os-core",
+      "replacement_commit": "ad7077735a9398d96e7556a88ceb621e1a4a0179",
+      "replacement_group": "Contract",
+      "roadmap": "0.95.70",
+      "verified": true,
+      "reason": "Git history and releases preserved in Core. The regular server Full build used the new sources.",
+      "evidence": "ExFiles/RetiredRepositories/core-0.95/r4os-contract-retirement.json"
+    },
+    {
+      "name": "r4os-sdk",
+      "source_commit": "e28ee61c5d89b11bbebc29880e0ecc6ea2f23c2c",
+      "replacement": "r4os-core",
+      "replacement_commit": "ad7077735a9398d96e7556a88ceb621e1a4a0179",
+      "replacement_group": "SDK",
+      "roadmap": "0.95.70",
+      "verified": true,
+      "reason": "Git history and releases preserved in Core. The regular server Full build used the new sources.",
+      "evidence": "ExFiles/RetiredRepositories/core-0.95/r4os-sdk-retirement.json"
     }
   ]
 }

@@ -9,6 +9,7 @@ and the separate Recovery kernel retain their existing Zig builds.
     DevKit/        Local tool installations; no parent remote repository
     Docs/          Cross-project documentation and inventories
     Repositories/  Independent R4OS source repositories
+      Core/        Kernel, platform contract and standalone SDK
     Artifacts/     Local build and test outputs
     Tools/         Workspace setup, build, and GitHub management
 
@@ -38,12 +39,12 @@ derived from each script location.
 
 Public source checkouts do not require a GitHub account or API token. On
 Windows, pull `Docs` with `Tools\Github.bat -Pull -Docs`, then the SDK and
-components with `Tools\Github.bat -Pull -SDK -Contract -Libraries`. On Linux,
+components with `Tools\Github.bat -Pull -Core` and `Tools\Github.bat -Pull -Libraries`. On Linux,
 use `./Tools/Github.sh -Pull -Docs` and
-`./Tools/Github.sh -Pull -SDK -Contract -Libraries`.
+`./Tools/Github.sh -Pull -Core` and `./Tools/Github.sh -Pull -Libraries`.
 Install the SDK-selected tools with
-`Repositories\SDK\Tools\Setup.bat -InstallRoot DevKit` on Windows or
-`./Repositories/SDK/Tools/Setup.sh -InstallRoot DevKit` on Linux.
+`Repositories\Core\SDK\Tools\Setup.bat -InstallRoot DevKit` on Windows or
+`./Repositories/Core/SDK/Tools/Setup.sh -InstallRoot DevKit` on Linux.
 The SDK alone defines build and tool profiles, Contract and system libraries
 in `Profiles/Build.json`, `Profiles/Tools.json` and `Profiles/Components.json`.
 Component checkouts must match that selection; applications may pin additional
